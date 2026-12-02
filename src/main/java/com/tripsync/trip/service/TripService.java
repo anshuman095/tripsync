@@ -1,4 +1,4 @@
-package com.tripsync.trip.controller;
+package com.tripsync.trip.service;
 
 import com.tripsync.common.exception.ResourceNotFoundException;
 import com.tripsync.trip.dto.*;
