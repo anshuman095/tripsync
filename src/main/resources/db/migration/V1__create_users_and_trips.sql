@@ -15,6 +15,7 @@ CREATE TABLE trips(
                       id BIGINT NOT NULL AUTO_INCREMENT,
                       title VARCHAR(150) NOT NULL,
                       destination VARCHAR(100),
+                      description VARCHAR(1000),
                       start_date DATE NOT NULL,
                       end_date DATE NOT NULL,
                       budget DECIMAL(12,2),
