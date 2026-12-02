@@ -23,8 +23,7 @@ public class SettlementController {
     public ResponseEntity<Void> createSettlement(@PathVariable Long tripId, @Valid @RequestBody CreateSettlementRequest request,
                                                  Authentication authentication) {
         User currentUser = userRepository.findByEmail(authentication.getName())
-                .orElseThrow(()->
-                        new IllegalArgumentException("Authenticated user not found"));
+                .orElseThrow(()-> new IllegalArgumentException("Authenticated user not found"));
         settlementService.createSettlement(tripId, currentUser.getId(), request);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
