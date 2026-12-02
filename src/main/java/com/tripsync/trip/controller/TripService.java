@@ -145,7 +145,7 @@ public class TripService {
                 .orElseThrow(()->new ResourceNotFoundException("Authenticated user not found"));
     }
 
-    private void requireMembership(Long tripId,Long userId) {
+    private void requireMembership(Long tripId, Long userId) {
         if (!tripMemberRepository.existsByTripIdAndUserId(tripId, userId)){
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not a member of this trip");
         }
@@ -164,7 +164,7 @@ public class TripService {
         );
     }
 
-    private void requireOwnership(Trip trip,User user) {
+    private void requireOwnership(Trip trip, User user) {
         boolean isOwner = trip.getOwner().getId().equals(user.getId());
         if (!isOwner){
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the trip owner can perform this action");
