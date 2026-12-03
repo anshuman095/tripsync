@@ -43,4 +43,7 @@ public class TripInvitation extends BaseEntity {
 
     @Column(name = "expires_at", nullable = false)
     private LocalDateTime expiresAt;
+
+    @Column(name = "token_hash", unique = true, length = 64)
+    private String tokenHash;
 }
