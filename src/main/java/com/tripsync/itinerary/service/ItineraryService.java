@@ -139,7 +139,7 @@ public class ItineraryService {
         return toActivityResponse(activityRepository.save(activity));
     }
 
-    public void deleteActivity(Long tripId,Long itineraryId, Long activityId, String authenticatedEmail) {
+    public void deleteActivity(Long tripId, Long itineraryId, Long activityId, String authenticatedEmail) {
         User user = getUser(authenticatedEmail);
         Trip trip = getTrip(tripId);
         requireCanEdit(trip, user);

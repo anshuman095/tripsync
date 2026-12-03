@@ -82,6 +82,6 @@ public class ItineraryController {
                                @PathVariable Long itineraryId,
                                @PathVariable Long activityId,
                                Authentication authentication) {
-        itineraryService.deleteActivity(tripId,itineraryId, activityId, authentication.getName());
+        itineraryService.deleteActivity(tripId, itineraryId, activityId, authentication.getName());
     }
 }
