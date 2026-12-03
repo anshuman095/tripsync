@@ -8,6 +8,7 @@ public record UpdateUserRequest(
         @NotBlank(message = "Full name is required")
         @Size(max=100)
         String fullName,
+
         @NotBlank(message = "Invalid email format")
         @Email(message = "Invalid email format")
         @Size(max=150)

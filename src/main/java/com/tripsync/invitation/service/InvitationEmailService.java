@@ -11,7 +11,7 @@ import java.util.Map;
 @Service
 public class InvitationEmailService {
 
-    private final RestClient restClient=RestClient.create();
+    private final RestClient restClient = RestClient.create();
 
     @Value("${RESEND_API_KEY}")
     private String resendApiKey;
@@ -22,8 +22,7 @@ public class InvitationEmailService {
     @Value("${app.invitation.base-url}")
     private String baseUrl;
 
-    public void sendInvitation(String inviteeEmail,String tripTitle,String rawToken){
-
+    public void sendInvitation(String inviteeEmail, String tripTitle, String rawToken)   {
         String invitationUrl = baseUrl + "/invitations/accept?token=" + rawToken;
         String emailBody =
                 "You have been invited to join the trip: "
@@ -36,15 +35,15 @@ public class InvitationEmailService {
                         + "you can ignore this email.";
 
         Map<String,Object> requestBody = Map.of(
-                "from",fromEmail,
+                "from", fromEmail,
                 "to", List.of(inviteeEmail),
-                "subject","TripSync - Trip Invitation",
-                "text",emailBody
+                "subject", "TripSync - Trip Invitation",
+                "text", emailBody
         );
         restClient.post()
                 .uri("https://api.resend.com/emails")
                 .contentType(MediaType.APPLICATION_JSON)
-                .header("Authorization","Bearer "+resendApiKey)
+                .header("Authorization","Bearer " + resendApiKey)
                 .body(requestBody)
                 .retrieve()
                 .toBodilessEntity();
