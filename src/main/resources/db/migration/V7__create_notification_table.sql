@@ -8,14 +8,9 @@ CREATE TABLE notifications (
                                is_read BOOLEAN NOT NULL DEFAULT FALSE,
                                created_at DATETIME(6) NOT NULL,
                                updated_at DATETIME(6) NOT NULL,
-
                                CONSTRAINT pk_notifications PRIMARY KEY (id),
-
-                               CONSTRAINT fk_notifications_recipient
-                                   FOREIGN KEY (recipient_id) REFERENCES users(id),
-
-                               CONSTRAINT fk_notifications_trip
-                                   FOREIGN KEY (trip_id) REFERENCES trips(id)
+                               CONSTRAINT fk_notifications_recipient FOREIGN KEY (recipient_id) REFERENCES users(id),
+                               CONSTRAINT fk_notifications_trip FOREIGN KEY (trip_id) REFERENCES trips(id)
 );
 
 CREATE INDEX idx_notifications_recipient_read_created ON notifications (recipient_id, is_read, created_at);
