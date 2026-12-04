@@ -163,7 +163,7 @@ public class TripInvitationService {
     }
 
     private String hashToken(String token) {
-        try{
+        try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             byte[] hash = digest.digest(token.getBytes(StandardCharsets.UTF_8));
             return HexFormat.of().formatHex(hash);
